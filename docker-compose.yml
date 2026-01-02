@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Hardhat local blockchain with contract deployment
+  secure-vault:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: secure-vault-system
+    ports:
+      - "8545:8545"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./deployments:/app/deployments
+      - ./contracts:/app/contracts
+      - ./scripts:/app/scripts
+    command: sh ./docker/entrypoint.sh
+    networks:
+      - vault-network
+
+networks:
+  vault-network:
+    driver: bridge
